@@ -1,3 +1,3 @@
-Here you can find (and contribute with) "How To" guides for common scenarios:
+Here you can find "How To" guides for common scenarios:
 
 * [[Specifying image quality]]
