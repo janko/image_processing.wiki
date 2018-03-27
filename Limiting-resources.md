@@ -2,11 +2,11 @@ When processing images that were uploaded by users, it can be useful to limit th
 
 ## MiniMagick
 
-Resource limits for ImageMagick can be set either via [environment variables](http://www.imagemagick.org/script/resources.php#environment) or the [`-limit`](https://www.imagemagick.org/script/command-line-options.php#limit) command-line option. For the latter you can use `ImageProcessing::MiniMagick#limit`:
+Resource limits for ImageMagick can be set either via [environment variables](http://www.imagemagick.org/script/resources.php#environment) or the [`-limit`](https://www.imagemagick.org/script/command-line-options.php#limit) command-line option. For the latter you can use `ImageProcessing::MiniMagick#limits`:
 
 ```rb
 ImageProcessing::MiniMagick
-  .limit(memory: "50MiB", width: "10MP", time: 30)
+  .limits(memory: "50MiB", width: "10MP", time: 30)
   .resize_to_limit(400, 400)
   .call(image)
 
