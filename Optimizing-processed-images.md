@@ -5,7 +5,7 @@ require "image_optim"
 
 thumbnail = ImageProcessing::Vips
   .resize_to_limit(400, 400)
-  .saver(Q: 85)
+  .saver(quality: 85)
   .call(image)
 
 image_optim = ImageOptim.new(...)
