@@ -18,6 +18,6 @@ The quality of the output JPEG image is specified using the `:Q` saver option:
 ```rb
 ImageProcessing::MiniMagick
   .resize_to_limit(400, 400)
-  .saver(Q: 75) # specify quality
+  .saver(quality: 75) # specify quality
   .call(image)
 ```
