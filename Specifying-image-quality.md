@@ -13,7 +13,7 @@ ImageProcessing::Vips
 
 ## Vips
 
-The quality of the output JPEG image is specified using the `:Q` saver option:
+The quality of the output JPEG image is specified using the `:Q` saver option, but we can use the `:quality` alias:
 
 ```rb
 ImageProcessing::MiniMagick
