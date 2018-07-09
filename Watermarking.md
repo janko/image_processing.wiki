@@ -11,11 +11,11 @@ watermark = ImageProcessing::MiniMagick.call(File.open("path/to/watermark.jpg"))
 ImageProcessing::MiniMagick
   .source(original)
   .append(watermark.path) 
-  .compose('Over') # Apply the watermark 'over' the source
+  .compose('Over')      # Apply the watermark 'over' the source
   .gravity('SouthEast') # Apply the watermark in the bottom right corner
-  .geometry('+10+10') # Apply the watermark 10 pixels up and left of the bottom right corner
-  .composite # Perform composition on two images
-  .call # Apply operation
+  .geometry('+10+10')   # Apply the watermark 10 pixels up and left from 'gravity' setting
+  .composite            # Perform composition on two images
+  .call                 # Apply operation
 ```
 
 ## Vips
