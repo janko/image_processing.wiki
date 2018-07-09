@@ -6,3 +6,4 @@ This is the place where you can find useful "How To" guides for common scenarios
 * [[Improving ImageMagick performance]]
 * [[Optimizing processed images]]
 * [[Limiting resources]]
+* [[Watermarking]]
