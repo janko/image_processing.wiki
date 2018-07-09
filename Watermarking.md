@@ -2,21 +2,38 @@ A [watermark](https://en.wikipedia.org/wiki/Watermark) can be applied to an imag
 
 ## MiniMagick
 
-From the [composite documentation](http://www.imagemagick.org/script/command-line-options.php#composite):
+From the [composite documentation]:
 > Take the first image 'destination' and overlay the second 'source' image according to the current -compose setting. The location of the 'source' or 'overlay' image is controlled according to -gravity, and -geometry settings.
 
+`ImageProcessing::MiniMagick` provides a [`#composite`][ImageProcessing::MiniMagick#composite] wrapper method for defining composition:
+
 ```rb
-watermark = ImageProcessing::MiniMagick.call(File.open("path/to/watermark.jpg"))
+watermark # can be String, Pathname, File, or Tempfile
 
 ImageProcessing::MiniMagick
   .source(original)
-  .append(watermark.path) 
-  .compose('Over')      # Apply the watermark 'over' the source
-  .gravity('SouthEast') # Apply the watermark in the bottom right corner
-  .geometry('+10+10')   # Apply the watermark 10 pixels up and left from 'gravity' setting
-  .composite            # Perform composition on two images
-  .call                 # Apply operation
+  .composite(watermark,   # Set the watermark as the overlay image
+    compose: "Over",      # Apply the watermark 'over' the source
+    gravity: "SouthEast", # Apply the watermark in the bottom right corner
+    geometry: "+10+10",   # Apply the watermark 10 pixels up and left from ':gravity' setting
+  )
+  .call                   # Apply operation
 ```
 
 ## Vips
-**TODO**
+
+`ImageProcessing::Vips` provides a [`#composite`][ImageProcessing::Vips#composite] wrapper method around the [`vips_composite()`] libvips function:
+
+```rb
+watermark # can be String, Pathname, File, Tempfile, or Vips::Image
+
+ImageProcessing::Vips
+  .source(original)
+  .composite(watermark, :over) # Blend the watermark over the source image
+  .call                        # Apply operation
+```
+
+[composite documentation]: http://www.imagemagick.org/script/command-line-options.php#composite
+[ImageProcessing::MiniMagick#composite]: https://github.com/janko-m/image_processing/blob/master/doc/minimagick.md#composite
+[ImageProcessing::Vips#composite]: https://github.com/janko-m/image_processing/blob/master/doc/vips.md#composite
+[`vips_composite()`]: http://jcupitt.github.io/libvips/API/current/libvips-conversion.html#vips-composite
