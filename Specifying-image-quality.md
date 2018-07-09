@@ -1,4 +1,4 @@
-When working with lossy image formats like JPEG, you can control how much the output image will be compressed by specifying its "quality".
+When working with lossy image formats like JPEG, you can control how much the output image will be compressed by specifying the desired "quality".
 
 ## MiniMagick
 
