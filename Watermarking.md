@@ -13,7 +13,7 @@ watermark # can be String, Pathname, File, or Tempfile
 ImageProcessing::MiniMagick
   .source(original)
   .composite(watermark,    # Set the watermark as the overlay image
-    mode: :over,           # Apply the watermark 'over' the source (default)
+    mode: "over",          # Apply the watermark 'over' the source (default)
     gravity: "south-east", # Apply the watermark in the bottom right corner
     offset: [10, 10],      # Apply the watermark 10 pixels up and left from ':gravity' setting
   )
@@ -30,7 +30,7 @@ watermark # can be String, Pathname, File, Tempfile, or Vips::Image
 ImageProcessing::Vips
   .source(original)
   .composite(watermark,    # Set the watermark as the overlay image
-    mode: :over,           # Apply the watermark 'over' the source (default)
+    mode: "over",          # Apply the watermark 'over' the source (default)
     gravity: "south-east", # Apply the watermark in the bottom right corner
     offset: [10, 10],      # Apply the watermark 10 pixels up and left from ':gravity' setting
   )
