@@ -23,11 +23,11 @@ If you're using libvips prior to 8.8, you can still achieve the `:low` and `:hig
 image = Vips::Image.new_from_file(source_path)
 
 factor        = Rational(1000, [image.width, image.height].min)
-target_width  = (image.width * factor).ceil # ceil instead of round to avoid white 1px line on smaller side edge
+target_width  = (image.width * factor).ceil
 target_height = (image.height * factor).ceil
 
 ImageProcessing::Vips
-  .source(image)
+  .source(source_path)
   .resize_to_fit(target_width, target_height)
   .crop(0, 0, 1000, 1000)
   .call
@@ -39,11 +39,11 @@ while `crop: :high` can be achieved with:
 image = Vips::Image.new_from_file(source_path)
 
 factor        = Rational(1000, [image.width, image.height].min)
-target_width  = (image.width * factor).ceil # ceil instead of round to avoid white 1px line on smaller side edge
+target_width  = (image.width * factor).ceil
 target_height = (image.height * factor).ceil
 
 ImageProcessing::Vips
-  .source(image)
+  .source(source_path)
   .resize_to_fit(target_width, target_height)
   .custom { |thumb| thumb.crop(thumb.width - 1000, thumb.height - 1000, 1000, 1000) }
   .call
