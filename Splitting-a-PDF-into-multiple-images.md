@@ -3,20 +3,20 @@ This guide will show you how you can split a PDF into multiple images, one for e
 ## MiniMagick
 
 ```rb
-page_count = MiniMagick::Image.open(pdf_path).pages.count
+page_count = MiniMagick::Image.new(pdf_path).pages.count
 
-pipeline = ImageProcessing::MiniMagick
+magick = ImageProcessing::MiniMagick
   .source(pdf_path)
   .convert("jpg")
 
 images = page_count.times.map do |page_number|
-  pipeline.loader(page: page_number).call
+  magick.loader(page: page_number).call
 end
 
 images #=>
 # [
-#   #<Tempfile ...>, (page 1)
-#   #<Tempfile ...>, (page 2)
+#   #<File:/tmp/...>, (page 1)
+#   #<File:/tmp/...>, (page 2)
 #   ...
 # ]
 ```
@@ -26,18 +26,18 @@ images #=>
 ```rb
 page_count = Vips::Image.new_from_file(pdf_path).get("pdf-n_pages")
 
-pipeline = ImageProcessing::Vips
+vips = ImageProcessing::Vips
   .source(pdf_path)
   .convert("jpg")
 
 images = page_count.times.map do |page_number|
-  pipeline.loader(page: page_number).call
+  vips.loader(page: page_number).call
 end
 
 images #=>
 # [
-#   #<Tempfile ...>, (page 1)
-#   #<Tempfile ...>, (page 2)
+#   #<File:/tmp/...>, (page 1)
+#   #<File:/tmp/...>, (page 2)
 #   ...
 # ]
 ```
