@@ -1,4 +1,9 @@
-This is the place where you can find useful "How To" guides for common scenarios.
+Documentation:
+
+* [ImageProcessing::MiniMagick](https://github.com/janko/image_processing/blob/master/doc/minimagick.md#readme)
+* [ImageProcessing::Vips](https://github.com/janko/image_processing/blob/master/doc/vips.md#readme)
+
+"How To" guides for common scenarios:
 
 * [[Resize To Fill]]
 * [[Specifying image quality]]
