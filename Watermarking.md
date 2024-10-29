@@ -38,6 +38,6 @@ ImageProcessing::Vips
 ```
 
 [composite documentation]: http://www.imagemagick.org/script/command-line-options.php#composite
-[ImageProcessing::MiniMagick#composite]: https://github.com/janko-m/image_processing/blob/master/doc/minimagick.md#composite
-[ImageProcessing::Vips#composite]: https://github.com/janko-m/image_processing/blob/master/doc/vips.md#composite
-[`vips_composite()`]: http://jcupitt.github.io/libvips/API/current/libvips-conversion.html#vips-composite
+[ImageProcessing::MiniMagick#composite]: https://github.com/janko/image_processing/blob/master/doc/minimagick.md#composite
+[ImageProcessing::Vips#composite]: https://github.com/janko/image_processing/blob/master/doc/vips.md#composite
+[`vips_composite()`]: https://www.libvips.org/API/current/libvips-conversion.html#vips-composite
